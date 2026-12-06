@@ -1,0 +1,15 @@
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+
+# Local databases and generated Python files
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.py[cod]
+
+# Generated frontend output and local tool settings
+frontend/dist/
+.claude/
