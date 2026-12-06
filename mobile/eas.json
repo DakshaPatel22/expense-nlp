@@ -14,7 +14,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://smartspend-api.onrender.com"
+        "EXPO_PUBLIC_API_URL": "https://smartspend-api-wd6j.onrender.com"
       }
     },
     "production": {
