@@ -54,3 +54,22 @@ Open `http://127.0.0.1:5173` in your browser. You can register a new account or 
 cd backend
 .\.venv\Scripts\pytest.exe tests/test_api.py -v
 ```
+
+## Deploying & Building an Android `.apk` for Friends
+
+Friends outside your Wi-Fi need a public `https://` backend URL before you build the `.apk`:
+
+1. **Deploy the Backend + Web PWA** (e.g., Render using `render.yaml` & `Dockerfile`):
+   - Push this folder to a GitHub repository.
+   - In Render, click **New + → Blueprint** (or **Web Service → Docker**) and connect the repo.
+   - Note your live HTTPS URL (e.g., `https://smartspend-api.onrender.com`).
+2. **Build the Android `.apk` with Expo EAS**:
+   - Update `EXPO_PUBLIC_API_URL` in `mobile/eas.json` (`build.preview.env`) to your live backend URL.
+   - Run:
+     ```bash
+     cd mobile
+     npx eas-cli login
+     npx eas-cli build -p android --profile preview
+     ```
+   - Expo builds the `.apk` in the cloud and gives you a QR code / download link you can share directly with your friends.
+

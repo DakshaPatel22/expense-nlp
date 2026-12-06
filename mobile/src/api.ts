@@ -17,6 +17,10 @@ const TOKEN_KEY = "smartspend_token";
 const API_URL_KEY = "smartspend_api_url";
 
 export function getDefaultApiUrl(): string {
+  const envUrl = process.env.EXPO_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
+  if (envUrl) {
+    return envUrl;
+  }
   // Auto-detect Metro packager host IP when running in Expo Go on a physical phone
   const scriptURL: string | undefined = NativeModules?.SourceCode?.scriptURL;
   if (scriptURL) {

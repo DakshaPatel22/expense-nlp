@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: smartspend-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: EXPENSE_SECRET_KEY
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
